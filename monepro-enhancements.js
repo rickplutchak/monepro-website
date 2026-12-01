@@ -1,17 +1,20 @@
 (() => {
+ const run=()=>{
  const nav=document.querySelector('.site-header .nav');
  const hero=document.querySelector('.hero-actions');
  const portal='https://rickplutchak.zipforhome.com/';
  const limits='https://rickplutchak.github.io/California-Conforming-Loan-limits/';
+ const reviews='https://rickplutchak.github.io/Reviews/';
  const add=(parent,label,url,cls='')=>{const a=document.createElement('a');a.textContent=label;a.href=url;a.className=cls;parent.append(a);return a;};
- if(nav){
- const home=add(nav,'Home','https://monepro.com/');nav.prepend(home);
- if(!nav.querySelector('a[href*="mortgage-calculator"]'))add(nav,'Mortgage Calculator','https://rickplutchak.github.io/mortgage-calculator/');
- add(nav,'2027 Loan Limits',limits);add(nav,'Reviews','https://rickplutchak.github.io/Reviews/');
- const apply=nav.querySelector('a[href*="zipforhome.com"]');if(apply){apply.textContent='Apply Now';}else{add(nav,'Apply Now',portal);}
- add(nav,'Sign In',portal);
- const cta=nav.querySelector('.nav-cta');if(cta)nav.append(cta);
- }
- if(hero){const apply=hero.querySelector('a[href*="zipforhome.com"]');if(apply){apply.classList.add('button','secure-apply');}add(hero,'2027 Conforming Loan Limits ↗',limits,'button loan-limits-link');}
+ if(nav){nav.replaceChildren();for(const [label,url] of [['Mortgage Calculator','https://rickplutchak.github.io/mortgage-calculator/'],['Loan Solutions','#solutions'],['Frequently Asked Questions','#faqs'],['2027 Conforming Loan Limits',limits],['Client Reviews',reviews],['Apply / Client Login',portal]])add(nav,label,url,url===portal?'nav-cta':'');}
+ if(hero){const apply=hero.querySelector('a[href*="zipforhome.com"]');if(apply)apply.classList.add('button','secure-apply');if(!hero.querySelector('a[href="'+limits+'"]'))add(hero,'2027 Conforming Loan Limits',limits,'button loan-limits-link');}
  const logo=document.querySelector('.site-header > .brand');if(logo)logo.href='https://monepro.com/';
+ const solutions=document.querySelector('#solutions');
+ if(solutions&&!document.querySelector('#client-reviews')){
+ const section=document.createElement('section');section.id='client-reviews';section.className='mp-reviews';section.setAttribute('aria-labelledby','mp-reviews-heading');
+ section.innerHTML='<div class="mp-reviews-stars" aria-hidden="true">&#9733; &#9733; &#9733; &#9733; &#9733;</div><h2 id="mp-reviews-heading">Client Reviews</h2><p>Discover what clients have to say about their mortgage experience.</p>';
+ add(section,'Read Client Reviews',reviews,'button mp-reviews-link');
+ (solutions.closest('section')||solutions).before(section);
+ }
+ };if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();
