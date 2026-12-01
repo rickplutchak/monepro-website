@@ -21,3 +21,7 @@
 .mp-reviews p {margin:0 auto 24px;max-width:40rem;color:#d5cec2;}
 .mp-reviews .mp-reviews-link {display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;background:#c9aa6b;color:#101010;border:1px solid #c9aa6b;border-radius:999px;text-decoration:none;font-weight:700;}
 @media(max-width:650px){.site-header > .brand-image img {width:149.6px;height:auto;max-height:39.44px;}}
+
+/* Revision 3: enforce pill shape against original site styles. */
+.site-header .nav a.mp-nav-pill {border-radius:9999px!important; border:1px solid #c9aa6b; display:inline-flex;align-items:center;justify-content:center;}
+.mp-reviews .mp-reviews-link {border-radius:9999px!important;}
