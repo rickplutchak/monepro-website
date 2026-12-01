@@ -38,3 +38,7 @@ GITHUB PAGES DEPLOYMENT
 7. Keep monepro.com on its existing GoDaddy website until the new version is reviewed and approved. Only then plan the custom-domain connection. Do not change GoDaddy DNS until you are ready to launch and have confirmed the required DNS records in GitHub Pages.
 
 If GitHub's upload page does not accept the assets folder when dragging it, create the assets folder in the repository using Add file > Create new file, name the file assets/.gitkeep and commit it, then upload rick-portrait.png into that folder. The simplest alternative is GitHub Desktop, which can publish the entire unzipped folder as a repository.
+
+Brand assets included:
+- assets/monepro-signature-logo.png (transparent version of supplied Monepro signature artwork)
+- assets/wmg-mortgage-logo.png (supplied WMG Mortgage logo)
