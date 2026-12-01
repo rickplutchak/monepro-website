@@ -1,0 +1,13 @@
+/* Add after styles.css. Header signature: 80% of current dimensions. */
+.site-header > .brand-image img {width:228px;height:57.6px;max-height:none;}
+.site-header {height:auto;min-height:86px;padding-block:10px;gap:18px;}
+.nav {gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+.nav a,.button,.menu-toggle {border-radius:999px;transition:background-color .2s,color .2s,box-shadow .2s;}
+.nav a {padding:10px 12px;white-space:nowrap;}
+.hero-actions {flex-wrap:wrap;gap:14px;}
+.hero-actions .secure-apply,.hero-actions .loan-limits-link {border:1px solid #c9aa6b;background:#151515;color:#fff;}
+.nav a:hover,.nav a:focus-visible,.nav a:active,.button:hover,.button:focus-visible,.button:active,.menu-toggle:hover,.menu-toggle:focus-visible {background:#e5c580!important;color:#101010!important;box-shadow:0 0 14px #c9aa6b80;}
+.nav a:focus-visible,.button:focus-visible {outline:2px solid #fff;outline-offset:3px;}
+@media(max-width:1100px){.site-header{min-height:72px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:#080808;padding:12px 6%;flex-direction:column;align-items:stretch}.nav.open{display:flex}}
+@media(max-width:650px){.site-header>.brand-image img{width:176px;height:46.4px}.hero{height:auto;min-height:680px}.hero-note{margin-top:35px}}
+@media(prefers-reduced-motion:reduce){.nav a,.button,.menu-toggle{transition:none}}
