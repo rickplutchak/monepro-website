@@ -46,7 +46,7 @@ body{background:#090909;color:#f4f2ee}
 
 /* Approved homepage refresh */
 .site-header{height:auto;position:relative;display:flex;flex-direction:column;align-items:center;padding:22px 5% 0;gap:14px}
-.site-header>.brand-image img{width:min(540px,85vw);height:auto;max-height:160px;object-position:center}
+.site-header>.brand-image img{width:min(405px,64vw);height:auto;max-height:120px;object-position:center}
 .site-header .nav{width:100%;justify-content:center;flex-wrap:wrap;border-top:1px solid #333;padding:14px 0;gap:12px}
 .site-header .nav a{padding:12px 17px;border:1px solid #555;border-radius:5px}
 .hero-image{background-image:url('assets/california-coastal-home.jpg');background-position:center}
@@ -57,10 +57,23 @@ body{background:#090909;color:#f4f2ee}
 .footer-legal .wmg-logo{float:right;margin:0 0 12px 18px;width:135px}
 @media(max-width:650px){
 .site-header{padding:16px 5% 0;gap:10px}
-.site-header>.brand-image img{width:min(360px,85vw);height:auto}
+.site-header>.brand-image img{width:min(270px,64vw);height:auto}
 .site-header .menu-toggle{display:none}
 .site-header .nav{display:flex;position:static;flex-direction:row;align-items:center;gap:7px;padding:12px 0;box-shadow:none}
 .site-header .nav a,.site-header .nav .nav-cta{padding:9px 10px;margin:0;font-size:10px}
 .footer{grid-template-columns:1fr}
 .footer-legal .wmg-logo{width:105px}
 }
+
+    .footer {grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); align-items:start; gap:24px;}
+    .footer > .footer-brand {grid-column:2; grid-row:1; justify-self:center;}
+    .footer > .footer-brand img {width:245px; max-width:100%; height:auto; max-height:90px; object-position:center;}
+    .footer > .footer-links {grid-column:1; grid-row:2;}
+    .footer > .footer-legal {grid-column:2 / 4; grid-row:2; justify-self:end; width:100%; max-width:510px; font-size:12px; color:#aaa;}
+    .footer .wmg-logo {float:right; width:150px; max-width:38%; height:auto; margin:4px 0 12px 18px;}
+    @media(max-width:720px) {
+      .footer {grid-template-columns:minmax(0,1fr);}
+      .footer > .footer-brand,.footer > .footer-links,.footer > .footer-legal {grid-column:1; grid-row:auto;}
+      .footer > .footer-links {justify-content:center;}
+      .footer > .footer-legal {justify-self:center;}
+    }
