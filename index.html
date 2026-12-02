@@ -1,47 +1,177 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Personalized mortgage guidance for California homebuyers, homeowners and real estate investors. Explore purchase, refinance, jumbo, FHA, VA, investment and HELOC options with Monepro.">
-  <meta name="theme-color" content="#101010">
-  <title>Monepro | Mortgage Solutions. Personal Service.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Estimate your monthly mortgage payment with the Monepro mortgage calculator.">
+<title>Monepro | Mortgage Calculator</title>
+<style>
+:root{--bg:#050505;--panel:#101010;--panel2:#151515;--line:#303030;--text:#f5f5f3;--muted:#a8a8a8;--silver:#c7c7c7;--accent:#d6c49a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.5}
+a{color:var(--silver)}
+.site-header{padding:28px 20px 24px;text-align:center;border-bottom:1px solid #242424;background:linear-gradient(180deg,#111 0%,#050505 100%)}
+.brand{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--text)}
+.signature{display:block;width:min(230px,65vw);height:auto;max-height:76px;object-fit:contain}
+.brand-sub{font-size:11px;letter-spacing:5px;margin-top:8px;color:#d1d1d1}
+.wrap{max-width:1120px;margin:0 auto;padding:42px 22px 60px}
+.intro{text-align:center;margin:0 auto 30px;max-width:650px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+h1{font-family:"Manrope",sans-serif;font-weight:400;font-size:clamp(30px,4vw,42px);margin:8px 0 10px}
+.intro p{color:var(--muted);margin:0}
+.calculator{display:grid;grid-template-columns:minmax(300px,.95fr) minmax(330px,1.05fr);gap:20px}
+.panel{background:linear-gradient(145deg,#141414,#0c0c0c);border:1px solid var(--line);border-radius:14px;padding:28px}
+.panel h2{font-family:"Manrope",sans-serif;font-weight:400;font-size:23px;margin:0 0 5px}
+.panel-note{color:var(--muted);font-size:13px;margin:0 0 22px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{min-width:0}.field.full{grid-column:1/-1}
+label{display:block;color:#d4d4d4;font-size:12px;margin-bottom:7px}
+input,select{width:100%;min-height:46px;background:#080808;border:1px solid #414141;border-radius:6px;color:#fff;padding:10px 12px;font-size:16px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+button{width:100%;min-height:48px;margin-top:20px;border:1px solid #b9d8ec;border-radius:6px;background:linear-gradient(110deg,#b9d8ec,#91bddb);color:#101820;font-weight:700;letter-spacing:.5px;font-size:14px;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.error{min-height:20px;color:#f1a6a6;font-size:13px;margin-top:9px}
+.result-panel{display:flex;flex-direction:column;align-items:center;text-align:center}
+.result-panel h2{margin-bottom:4px}
+.total-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.total{font-family:"Manrope",sans-serif;font-size:clamp(42px,6vw,58px);line-height:1.15;margin:4px 0 2px}
+.donut{width:190px;height:190px;border-radius:50%;margin:25px auto 20px;position:relative;background:conic-gradient(#c8c8c8 0 25%,#777 25% 50%,#a48f6c 50% 75%,#444 75% 100%)}
+.donut:after{content:"";position:absolute;inset:19px;background:#101010;border-radius:50%}
+.breakdown{width:100%;text-align:left}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 8px;border-bottom:1px solid #454545;font-size:14px;gap:10px}
+.row:last-child{border-bottom:0}
+.key{display:flex;align-items:center;gap:9px;color:#d2d2d2}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.pi{background:#91bddb}.tax{background:#43c995}.ins{background:#aa86f5}.hoa{background:#416fe0}
+.row strong{font-weight:600;white-space:nowrap}
+.disclaimer{font-size:11px;color:#858585;text-align:center;margin:22px auto 0;max-width:750px}
+.contact{text-align:center;margin:35px 0 0;padding-top:25px;border-top:1px solid #282828}
+.contact p{color:var(--muted);margin:0 0 12px;font-size:14px}
+.phone{display:inline-block;color:#f2e6ce;text-decoration:none;font-family:"Manrope",sans-serif;font-size:clamp(28px,4vw,36px);font-weight:500;letter-spacing:-.5px;line-height:1.2}
+.footer{text-align:center;color:#929292;font-size:12px;margin-top:22px;line-height:1.9}
+.footer strong{color:#eee;font-weight:500}
+@media(max-width:760px){.wrap{padding:30px 14px 45px}.calculator{grid-template-columns:1fr}.panel{padding:22px}.fields{gap:12px}}
+@media(max-width:390px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}}
+
+.top-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0;max-width:1160px}
+.top-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #8b7449;border-radius:999px;padding:9px 15px;text-decoration:none;color:#e4cc96;font-size:14px;transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.top-nav a:last-child{background:#c9aa6b;color:#101010;font-weight:700}
+.top-nav a[aria-current=page]{border-color:#e4cc96;background:#30291d}
+.top-nav a:hover,.top-nav a:focus-visible{background:#e4cc96;color:#101010;box-shadow:0 0 14px #c9aa6b88;transform:translateY(-2px)}
+.top-nav a:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.top-nav a{transition:none;transform:none}}
+</style>
 </head>
 <body>
-<header class="site-header"><a class="brand brand-image" href="#home" aria-label="Monepro home"><img src="assets/monepro-signature-logo.png" alt="Rick Plutchak — Monepro.com"></a>
-  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-  <nav class="nav"><a href="#solutions">Loan solutions</a><a href="#approach">Our approach</a><a href="#about">About Rick</a><a href="https://rickplutchak.github.io/mortgage-calculator/">Mortgage Calculator</a><a href="#faqs">FAQs</a><a href="https://rickplutchak.zipforhome.com/" target="_blank" rel="noopener">Apply / Client Login</a><a class="nav-cta" href="#contact">LET'S TALK <span>↗</span></a></nav>
+<header class="site-header">
+  <a class="brand" href="https://monepro.com/" aria-label="Monepro home">
+    <img class="signature" src="https://rickplutchak.github.io/monepro-website/assets/monepro-signature-logo.png" alt="Rick Plutchak, Monepro">
+  </a>
+<nav class="top-nav" aria-label="Main navigation"><a href="https://monepro.com/">Home</a><a aria-current="page" href="./">Mortgage Calculator</a><a href="https://monepro.com/#solutions">Loan Solutions</a><a href="https://monepro.com/#faqs">FAQ</a><a href="https://rickplutchak.github.io/California-Conforming-Loan-limits/">2027 Conforming Limits</a><a href="https://rickplutchak.github.io/Reviews/reviews.html">Client Reviews</a><a href="https://rickplutchak.zipforhome.com/">Apply / Client Login</a></nav>
 </header>
-<main id="home">
-<section class="hero"><div class="hero-image" role="img" aria-label="Contemporary California luxury home exterior"></div><div class="hero-shade"></div><div class="hero-content"><p class="eyebrow light">CALIFORNIA MORTGAGE GUIDANCE</p><h1>A smarter way<br>to move <em>forward.</em></h1><p class="hero-copy">Thoughtful mortgage solutions for the home you want, the life you're building, and the possibilities ahead.</p><div class="hero-actions"><a class="button button-outline secure-apply" href="https://rickplutchak.zipforhome.com/" target="_blank" rel="noopener">Apply securely <span>↗</span></a></div><div class="hero-note"><span class="line"></span> PERSONAL SERVICE. CLEAR GUIDANCE. CALIFORNIA-WIDE.</div></div><div class="hero-caption">ARCHITECTURE / CALIFORNIA LIVING</div></section>
-<section id="about" class="about section-pad"><div class="about-copy"><p class="eyebrow">01 / YOUR MORTGAGE CONTACT</p><h2>Personal service.<br><em>Real conversations.</em></h2><p>Monepro is built around a simple idea: mortgage guidance should feel personal, clear, and centered on your goals. Rick Plutchak is a real estate lending professional with more than 20 years of experience in private real estate lending. He takes time to understand each client’s needs, explain available options, and help them explore financing that fits their goals.</p><p class="signature">Rick Plutchak</p><span class="signature-label">MONEPRO</span><a class="text-link dark-link" href="#contact">Connect with Rick <span>→</span></a></div><div class="portrait-wrap"><img src="assets/rick-portrait.png" alt="Rick Plutchak, Monepro" loading="lazy"><div class="portrait-tag">A PERSONAL APPROACH<br>TO MORTGAGE FINANCING</div></div></section>
-<section class="intro section-pad"><div class="intro-kicker"><span>02 / THE MONEPRO DIFFERENCE</span></div><div class="intro-main"><h2>Good decisions start<br>with <em>good guidance.</em></h2><p>Financing a home is one of life's meaningful decisions. Monepro brings a personal, straightforward approach to exploring mortgage options—whether you're buying, refinancing, or investing in California real estate.</p><a class="text-link dark-link" href="#about">Get to know Monepro <span>→</span></a></div></section>
-<section id="solutions" class="solutions section-pad"><div class="section-heading"><div><p class="eyebrow">03 / FIND YOUR PATH</p><h2>Mortgage solutions<br>for <em>what's next.</em></h2></div><p>Different goals call for different financing strategies. Explore a starting point below, then let's talk through the details.</p></div>
-<div class="solution-grid">
-<article class="solution-card feature-card"><div class="card-photo photo-purchase"></div><div class="card-body"><span class="card-number">01</span><h3>Home purchase</h3><p>Explore financing options for your next home, from first conversations to closing day.</p><a href="#contact">Explore purchase options <b>↗</b></a></div></article>
-<article class="solution-card"><div class="card-photo photo-refi"></div><div class="card-body"><span class="card-number">02</span><h3>Refinance</h3><p>Review whether a new loan structure may better fit your current goals.</p><a href="#contact">Explore refinancing <b>↗</b></a></div></article>
-<article class="solution-card"><div class="card-photo photo-jumbo"></div><div class="card-body"><span class="card-number">03</span><h3>Jumbo loans</h3><p>Financing considerations for higher-value homes and larger loan amounts.</p><a href="#contact">Explore jumbo loans <b>↗</b></a></div></article>
-<article class="solution-card"><div class="card-photo photo-invest"></div><div class="card-body"><span class="card-number">04</span><h3>Investment property</h3><p>Explore financing for residential real estate investment opportunities.</p><a href="#contact">Explore investor options <b>↗</b></a></div></article>
-<article class="solution-card"><div class="card-photo photo-fha"></div><div class="card-body"><span class="card-number">05</span><h3>FHA &amp; VA loans</h3><p>Learn about government-backed loan programs and their eligibility requirements.</p><a href="#contact">Compare program options <b>↗</b></a></div></article>
-<article class="solution-card"><div class="card-photo photo-heloc"></div><div class="card-body"><span class="card-number">06</span><h3>Home equity lines</h3><p>Understand how a HELOC works and whether accessing home equity fits your plans.</p><a href="#contact">Explore HELOCs <b>↗</b></a></div></article>
-</div></section>
-<section id="approach" class="approach"><div class="approach-photo"></div><div class="approach-copy"><p class="eyebrow light">04 / A MORE PERSONAL PROCESS</p><h2>Clarity at every<br><em>turn.</em></h2><p>Mortgage decisions can feel complicated. The goal is to make the conversation easier: understand what matters to you, review possible paths, and help you make an informed next move.</p><div class="steps"><div><span>01</span><p><b>Start with a conversation</b><small>Tell us what you're looking to accomplish.</small></p></div><div><span>02</span><p><b>Explore your options</b><small>Discuss potential programs and trade-offs.</small></p></div><div><span>03</span><p><b>Choose your next step</b><small>Move forward with a clear understanding of the process.</small></p></div></div><a class="button button-outline" href="#contact">Start a conversation <span>↗</span></a></div></section>
-
-<section class="quote-band"><p>“The right mortgage conversation<br>begins with <em>your goals.</em>”</p><span>MONEPRO / CALIFORNIA</span></section>
-<section id="faqs" class="faqs section-pad"><div class="faq-intro"><p class="eyebrow">05 / A LITTLE MORE CLARITY</p><h2>Questions worth<br><em>asking.</em></h2><p>Every borrower's situation is different. These answers offer a general starting point—not a loan approval or a commitment to lend.</p><div class="faq-art"><div class="faq-art-icon">?</div><span>KNOWLEDGE IS A GOOD<br>PLACE TO BEGIN.</span></div></div><div class="faq-list">
-<details><summary>How much do I need for a down payment?<span>+</span></summary><p>It depends on the loan program, property, occupancy, and your overall qualifications. Some programs may allow lower down payments, while others require more. We'll help you understand the options that may apply.</p></details>
-<details><summary>What does mortgage pre-approval mean?<span>+</span></summary><p>A pre-approval is a preliminary assessment based on information reviewed by a lender. It is not a final loan commitment; the property, documentation, underwriting, and other conditions still matter.</p></details>
-<details><summary>What credit score do I need?<span>+</span></summary><p>Credit requirements vary by loan program and lender. Your credit profile is one of several factors considered, alongside income, assets, debts, property details, and other eligibility criteria.</p></details>
-<details><summary>When does refinancing make sense?<span>+</span></summary><p>Refinancing may be worth evaluating when your goals, loan terms, equity, or financial circumstances have changed. Compare the full costs and potential benefits—not just the interest rate.</p></details>
-<details><summary>What is a jumbo loan?<span>+</span></summary><p>A jumbo loan is a mortgage that exceeds the applicable conforming loan limit. Limits and qualification requirements depend on the property location, loan amount, and current guidelines.</p></details>
-<details><summary>Can I use a mortgage for an investment property?<span>+</span></summary><p>Financing may be available for eligible investment properties. Requirements, down payment, pricing, and documentation can differ from a primary-residence mortgage.</p></details>
-<details><summary>What is the difference between FHA and VA loans?<span>+</span></summary><p>FHA loans are insured by the Federal Housing Administration and have program-specific eligibility rules. VA loans are backed by the Department of Veterans Affairs and are available to eligible veterans, service members, and certain surviving spouses.</p></details>
-<details><summary>How does a HELOC work?<span>+</span></summary><p>A home equity line of credit is a revolving credit line secured by your home. It can provide access to available equity, but your home is collateral and rates, payments, fees, and draw periods vary.</p></details>
-</div></section>
-<section id="contact" class="contact"><div class="contact-inner"><div><p class="eyebrow light">06 / LET'S TALK</p><h2>What's your next<br><em>move?</em></h2><p>Tell us what you're working toward. We'll start with a conversation and help you understand possible next steps.</p><div class="contact-detail">SERVING HOMEbuyers, HOMEOWNERS &amp; INVESTORS ACROSS CALIFORNIA<br><br><a href="tel:+18055010104">CALL (805) 501-0104</a><br><a href="mailto:Rickyp@Monepro.com">Rickyp@Monepro.com</a><br>2659 Townsgate Rd., Suite 115<br>Westlake Village, CA 91361</div><p><a class="button button-outline" href="https://rickplutchak.zipforhome.com/" target="_blank" rel="noopener">Apply / Client Login <span>↗</span></a></p></div><form class="lead-form" id="leadForm"><label>Your name<input name="name" autocomplete="name" required placeholder="Name"></label><label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>What can we help with?<select name="goal" required><option value="">Choose a loan goal</option><option>Home purchase</option><option>Refinance</option><option>Conforming or jumbo loan</option><option>Investment property</option><option>FHA or VA loan</option><option>HELOC</option><option>Fixed or adjustable-rate mortgage</option><option>Other / not sure yet</option></select></label><label>Anything you'd like us to know? <span class="optional">OPTIONAL</span><textarea name="message" rows="3" placeholder="A brief note (please don't include sensitive financial information)"></textarea></label><button class="button button-light submit-button" type="submit">Prepare email inquiry <span>↗</span></button><p class="form-note">This preview opens an email draft addressed to Monepro. It does not transmit or store information on this website. For a secure loan application, use the application portal.</p><p class="form-status" aria-live="polite"></p></form></div></section>
+<main class="wrap">
+  <section class="intro">
+    <div class="eyebrow">Plan with confidence</div>
+    <h1>Mortgage Payment Calculator</h1>
+  </section>
+  <section class="calculator" aria-label="Mortgage payment calculator">
+    <div class="panel">
+      <h2>Your home &amp; loan details</h2>
+      <p class="panel-note">Enter your numbers to estimate your monthly payment.</p>
+      <form id="calcForm" novalidate>
+        <div class="fields">
+          <div class="field"><label for="homePrice">Home price ($)</label><input id="homePrice" inputmode="decimal" value="500000"></div>
+          <div class="field"><label for="downPayment">Down payment ($)</label><input id="downPayment" inputmode="decimal" value="100000"></div>
+          <div class="field"><label for="interestRate">Interest rate (%)</label><input id="interestRate" type="number" min="0" max="30" step=".01" value="6.25"></div>
+          <div class="field"><label for="loanTerm">Loan term</label><select id="loanTerm"><option value="30">30-year fixed</option><option value="20">20-year fixed</option><option value="15">15-year fixed</option><option value="10">10-year fixed</option></select></div>
+          <div class="field"><label for="propertyTaxes">Annual property taxes ($)</label><input id="propertyTaxes" inputmode="decimal" value="6000"></div>
+          <div class="field"><label for="insurance">Annual homeowners insurance ($)</label><input id="insurance" inputmode="decimal" value="1750"></div>
+          <div class="field full"><label for="hoa">Monthly HOA dues ($)</label><input id="hoa" inputmode="decimal" value="150"></div>
+        </div>
+        <button type="submit">CALCULATE PAYMENT</button>
+        <div class="error" id="error" role="alert" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="panel result-panel" aria-live="polite">
+      <h2>Your estimated payment</h2>
+      <div class="total-label">Estimated monthly total</div>
+      <div class="total" id="payment">$0</div>
+      <div class="donut" id="donut" role="img" aria-label="Payment breakdown chart"></div>
+      <div class="breakdown">
+        <div class="row"><span class="key"><i class="dot pi"></i>Principal &amp; interest</span><strong id="piVal">$0</strong></div>
+        <div class="row"><span class="key"><i class="dot tax"></i>Property taxes</span><strong id="taxVal">$0</strong></div>
+        <div class="row"><span class="key"><i class="dot ins"></i>Home insurance</span><strong id="insVal">$0</strong></div>
+        <div class="row"><span class="key"><i class="dot hoa"></i>HOA dues</span><strong id="hoaVal">$0</strong></div>
+      </div>
+    </div>
+  </section>
+  <p class="disclaimer">This calculator provides an estimate for educational purposes only. Actual payments may vary and may include additional costs such as mortgage insurance, supplemental taxes, or other fees. This is not a loan offer or commitment to lend. Contact Rick to discuss your situation.</p>
+  <section class="contact">
+    <p>Questions about your mortgage options?</p>
+    <a class="phone" href="tel:8055010104">805-501-0104</a>
+  </section>
+  <footer class="footer"><strong>Rick Plutchak</strong><br>Individual NMLS #333242<br><a href="mailto:Rickyp@monepro.com">Rickyp@monepro.com</a><br>Westlake Mortgage Group · Company NMLS #339870</footer>
 </main>
-<footer class="footer"><a class="brand footer-brand brand-image" href="#home"><img src="assets/monepro-signature-logo.png" alt="Rick Plutchak — Monepro.com"></a><div class="footer-links"><a href="#solutions">Loan solutions</a><a href="#about">About</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a></div><div class="footer-legal">© <span id="year"></span> Monepro. All rights reserved.<br><br><img class="wmg-logo" src="assets/wmg-mortgage-logo.png" alt="WMG Mortgage"><b>WESTLAKE MORTGAGE GROUP</b><br>Individual MLO NMLS ID: 333242<br>Company NMLS ID: 339870<br>2659 Townsgate Rd., Suite 115, Westlake Village, CA 91361<br><a href="tel:+18055010104">(805) 501-0104</a> · <a href="mailto:Rickyp@Monepro.com">Rickyp@Monepro.com</a><br><br>Loan programs are subject to eligibility, underwriting, property approval, and applicable guidelines. This website is for general informational purposes only and is not a commitment to lend. NMLS and California licensing disclosures, privacy notice, terms, and required advertising language must be reviewed and confirmed for accuracy before launch. Equal Housing Opportunity.</div></footer>
-<script src="script.js"></script>
-</body></html>
+<script>
+const $ = id => document.getElementById(id);
+const currency = n => n.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+function number(id){ return Number($(id).value.replace(/[$,\s]/g,"")); }
+function calculate(e){
+  if(e) e.preventDefault();
+  const home=number("homePrice"), down=number("downPayment"), rate=Number($("interestRate").value), years=Number($("loanTerm").value);
+  const annualTax=number("propertyTaxes"), annualIns=number("insurance"), hoa=number("hoa");
+  const values=[home,down,rate,years,annualTax,annualIns,hoa];
+  if(values.some(v=>!Number.isFinite(v)||v<0)||home<=0||down>home||rate>30||!years){
+    $("error").textContent="Please enter valid amounts. Down payment cannot exceed the home price.";
+    return;
+  }
+  $("error").textContent="";
+  const loan=home-down, months=years*12, monthlyRate=rate/1200;
+  const pi=monthlyRate===0?loan/months:loan*monthlyRate/(1-Math.pow(1+monthlyRate,-months));
+  const tax=annualTax/12, ins=annualIns/12, total=pi+tax+ins+hoa;
+  $("payment").textContent=currency(total);
+  $("piVal").textContent=currency(pi); $("taxVal").textContent=currency(tax);
+  $("insVal").textContent=currency(ins); $("hoaVal").textContent=currency(hoa);
+  const parts=[pi,tax,ins,hoa], colors=["#91bddb","#43c995","#aa86f5","#416fe0"];
+  let cursor=0;
+  const gap=1.2;
+  const stops=[];
+  const activeCount=parts.filter(x=>x>0).length;
+  parts.forEach((v,i)=>{
+    const slice=total?Math.max(0,(100-gap*activeCount)*v/total):0;
+    if(v>0){
+      const start=cursor;
+      const end=start+slice;
+      stops.push(`${colors[i]} ${start}% ${end}%`);
+      cursor=end;
+      if(parts.slice(i+1).some(x=>x>0)){
+        stops.push(`#101010 ${cursor}% ${cursor+gap}%`);
+        cursor+=gap;
+      }
+    }
+  });
+  // Add the final dark separator across the 100%/0% boundary as well.
+  if(activeCount>1) stops.push(`#101010 ${100-gap/2}% 100%`);
+  $("donut").style.background=`conic-gradient(${stops.join(",")})`;
+  $("donut").setAttribute("aria-label",`Payment breakdown: principal and interest ${currency(pi)}, taxes ${currency(tax)}, insurance ${currency(ins)}, HOA ${currency(hoa)}.`);
+}
+$("calcForm").addEventListener("submit",calculate);
+const moneyFields=["homePrice","downPayment","propertyTaxes","insurance"];
+function formatMoneyField(el){
+  const raw=el.value.replace(/[$,\\s]/g,"");
+  if(raw!=="" && Number.isFinite(Number(raw))) el.value=Number(raw).toLocaleString("en-US");
+}
+moneyFields.forEach(id=>{
+  const el=$(id);
+  formatMoneyField(el);
+  el.addEventListener("focus",()=>{el.value=el.value.replace(/,/g,"");});
+  el.addEventListener("blur",()=>{formatMoneyField(el);if($("error").textContent==="")calculate();});
+});
+document.querySelectorAll("input").forEach(el=>el.addEventListener("change",()=>{if($("error").textContent==="")calculate();}));
+calculate();
+</script>
+</body>
+</html>
