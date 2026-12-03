@@ -261,7 +261,7 @@ All rights reserved.<br><br><img class="wmg-logo" src="assets/wmg-mortgage-logo.
       [/\bpre[ -]?approv\w*\b/i, 'pre-approval'],
       [/\b(credit|fico)\b/i, 'credit score'],
       [/\brefinanc\w*\b/i, 'refinancing'],
-      [/\bjumbo\b/i, 'jumbo'],
+      [/\bjumbo\b/i, 'jumbo', [['See jumbo loan options', '#jumbo-loans']]],
       [/\b(investment|rental)\b/i, 'investment property'],
       [/\b(fha|va|veterans?)\b/i, 'FHA & VA'],
       [/\b(heloc|home equity)\b/i, 'HELOC']
@@ -345,7 +345,7 @@ All rights reserved.<br><br><img class="wmg-logo" src="assets/wmg-mortgage-logo.
       const entry = faq && faqEntries.find(item =>
         item.querySelector('summary').textContent.toLowerCase().includes(faq[1].toLowerCase())
       );
-      if (entry) return [entry.querySelector('p').textContent, [['See the mortgage FAQ', '#faqs']]];
+      if (entry) return [entry.querySelector('p').textContent, faq[2] ?? [['See the mortgage FAQ', '#faqs']]];
       const topic = matchingTopics.slice(2).find(([pattern]) => pattern.test(text));
       if (topic && topic[1] !== 'limits') return topics[topic[1]];
       if (topic || isCountyFollowUp) {
