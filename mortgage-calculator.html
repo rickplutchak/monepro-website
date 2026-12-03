@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Estimate your monthly mortgage payment with the Monepro mortgage calculator.">
+<title>Monepro | Mortgage Calculator</title>
+<style>
+:root{--bg:#050505;--panel:#101010;--panel2:#151515;--line:#303030;--text:#f5f5f3;--muted:#a8a8a8;--silver:#c7c7c7;--accent:#d6c49a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.5}
+a{color:var(--silver)}
+.site-header{padding:28px 20px 24px;text-align:center;border-bottom:1px solid #242424;background:linear-gradient(180deg,#111 0%,#050505 100%)}
+.brand{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--text)}
+.signature{display:block;width:min(230px,65vw);height:auto;max-height:76px;object-fit:contain}
+.brand-sub{font-size:11px;letter-spacing:5px;margin-top:8px;color:#d1d1d1}
+.wrap{max-width:1120px;margin:0 auto;padding:42px 22px 60px}
+.intro{text-align:center;margin:0 auto 30px;max-width:650px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+h1{font-family:"Manrope",sans-serif;font-weight:400;font-size:clamp(30px,4vw,42px);margin:8px 0 10px}
+.intro p{color:var(--muted);margin:0}
+.calculator{display:grid;grid-template-columns:minmax(300px,.95fr) minmax(330px,1.05fr);gap:20px}
+.panel{background:linear-gradient(145deg,#141414,#0c0c0c);border:1px solid var(--line);border-radius:14px;padding:28px}
+.panel h2{font-family:"Manrope",sans-serif;font-weight:400;font-size:23px;margin:0 0 5px}
+.panel-note{color:var(--muted);font-size:13px;margin:0 0 22px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{min-width:0}.field.full{grid-column:1/-1}
+label{display:block;color:#d4d4d4;font-size:12px;margin-bottom:7px}
+input,select{width:100%;min-height:46px;background:#080808;border:1px solid #414141;border-radius:6px;color:#fff;padding:10px 12px;font-size:16px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+button{width:100%;min-height:48px;margin-top:20px;border:1px solid #b9d8ec;border-radius:6px;background:linear-gradient(110deg,#b9d8ec,#91bddb);color:#101820;font-weight:700;letter-spacing:.5px;font-size:14px;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.error{min-height:20px;color:#f1a6a6;font-size:13px;margin-top:9px}
+.result-panel{display:flex;flex-direction:column;align-items:center;text-align:center}
+.result-panel h2{margin-bottom:4px}
+.total-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.total{font-family:"Manrope",sans-serif;font-size:clamp(42px,6vw,58px);line-height:1.15;margin:4px 0 2px}
+.donut{width:190px;height:190px;border-radius:50%;margin:25px auto 20px;position:relative;background:conic-gradient(#c8c8c8 0 25%,#777 25% 50%,#a48f6c 50% 75%,#444 75% 100%)}
+.donut:after{content:"";position:absolute;inset:19px;background:#101010;border-radius:50%}
+.breakdown{width:100%;text-align:left}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 8px;border-bottom:1px solid #454545;font-size:14px;gap:10px}
+.row:last-child{border-bottom:0}
+.key{display:flex;align-items:center;gap:9px;color:#d2d2d2}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.pi{background:#91bddb}.tax{background:#43c995}.ins{background:#aa86f5}.hoa{background:#416fe0}
+.row strong{font-weight:600;white-space:nowrap}
+.disclaimer{font-size:11px;color:#858585;text-align:center;margin:22px auto 0;max-width:750px}
+.contact{text-align:center;margin:35px 0 0;padding-top:25px;border-top:1px solid #282828}
+.contact p{color:var(--muted);margin:0 0 12px;font-size:14px}
+.phone{display:inline-block;color:#f2e6ce;text-decoration:none;font-family:"Manrope",sans-serif;font-size:clamp(28px,4vw,36px);font-weight:500;letter-spacing:-.5px;line-height:1.2}
+.footer{text-align:center;color:#929292;font-size:12px;margin-top:22px;line-height:1.9}
+.footer strong{color:#eee;font-weight:500}
+@media(max-width:760px){.wrap{padding:30px 14px 45px}.calculator{grid-template-columns:1fr}.panel{padding:22px}.fields{gap:12px}}
+@media(max-width:390px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}}
+
+.top-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0;max-width:1160px}
+.top-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #8b7449;border-radius:999px;padding:9px 15px;text-decoration:none;color:#e4cc96;font-size:14px;transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.top-nav a:last-child{background:#c9aa6b;color:#101010;font-weight:700}
+.top-nav a[aria-current=page]{border-color:#e4cc96;background:#30291d}
+.top-nav a:hover,.top-nav a:focus-visible{background:#e4cc96;color:#101010;box-shadow:0 0 14px #c9aa6b88;transform:translateY(-2px)}
+.top-nav a:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.top-nav a{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Monepro home">
+    <img class="signature" src="assets/monepro-signature-logo.png" alt="Rick Plutchak, Monepro">
+  </a>
+<nav class="top-nav" aria-label="Main navigation"><a href="index.html">Home</a><a aria-current="page" href="mortgage-calculator.html">Mortgage Calculator</a><a href="index.html#solutions">Loan Solutions</a><a href="index.html#faqs">FAQ</a><a href="2027-conforming-limits.html">2027 Conforming Limits</a><a href="reviews.html">Client Reviews</a><a href="https://rickplutchak.zipforhome.com/">Apply / Client Login</a></nav>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div class="eyebrow">Plan with confidence</div>
+    <h1>Mortgage Payment Calculator</h1>
+  </section>
+  <section class="calculator" aria-label="Mortgage payment calculator">
+    <div class="panel">
+      <h2>Your home &amp; loan details</h2>
+      <p class="panel-note">Enter your numbers to estimate your monthly payment.</p>
+      <form id="calcForm" novalidate>
+        <div class="fields">
+          <div class="field"><label for="homePrice">Home price ($)</label><input id="homePrice" inputmode="decimal" value="500000"></div>
+          <div class="field"><label for="downPayment">Down payment ($)</label><input id="downPayment" inputmode="decimal" value="100000"></div>
+          <div class="field"><label for="interestRate">Interest rate (%)</label><input id="interestRate" type="number" min="0" max="30" step=".01" value="6.25"></div>
+          <div class="field"><label for="loanTerm">Loan term</label><select id="loanTerm"><option value="30">30-year fixed</option><option value="20">20-year fixed</option><option value="15">15-year fixed</option><option value="10">10-year fixed</option></select></div>
+          <div class="field"><label for="propertyTaxes">Annual property taxes ($)</label><input id="propertyTaxes" inputmode="decimal" value="6000"></div>
+          <div class="field"><label for="insurance">Annual homeowners insurance ($)</label><input id="insurance" inputmode="decimal" value="1750"></div>
+          <div class="field full"><label for="hoa">Monthly HOA dues ($)</label><input id="hoa" inputmode="decimal" value="150"></div>
+        </div>
+        <button type="submit">CALCULATE PAYMENT</button>
+        <div class="error" id="error" role="alert" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="panel result-panel" aria-live="polite">
+      <h2>Your estimated payment</h2>
+      <div class="total-label">Estimated monthly total</div>
+      <div class="total" id="payment">$0</div>
+      <div class="donut" id="donut" role="img" aria-label="Payment breakdown chart"></div>
+      <div class="breakdown">
+        <div class="row"><span class="key"><i class="dot pi"></i>Principal &amp; interest</span><strong id="piVal">$0</strong></div>
+        <div class="row"><span class="key"><i class="dot tax"></i>Property taxes</span><strong id="taxVal">$0</strong></div>
+        <div class="row"><span class="key"><i class="dot ins"></i>Home insurance</span><strong id="insVal">$0</strong></div>
+        <div class="row"><span class="key"><i class="dot hoa"></i>HOA dues</span><strong id="hoaVal">$0</strong></div>
+      </div>
+    </div>
+  </section>
+  <p class="disclaimer">This calculator provides an estimate for educational purposes only. Actual payments may vary and may include additional costs such as mortgage insurance, supplemental taxes, or other fees. This is not a loan offer or commitment to lend. Contact Rick to discuss your situation.</p>
+  <section class="contact">
+    <p>Questions about your mortgage options?</p>
+    <a class="phone" href="tel:8055010104">805-501-0104</a>
+  </section>
+  <footer class="footer"><strong>Rick Plutchak</strong><br>Individual NMLS #333242<br><a href="mailto:Rickyp@monepro.com">Rickyp@monepro.com</a><br>Westlake Mortgage Group · Company NMLS #339870</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const currency = n => n.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+function number(id){ return Number($(id).value.replace(/[$,\s]/g,"")); }
+function calculate(e){
+  if(e) e.preventDefault();
+  const home=number("homePrice"), down=number("downPayment"), rate=Number($("interestRate").value), years=Number($("loanTerm").value);
+  const annualTax=number("propertyTaxes"), annualIns=number("insurance"), hoa=number("hoa");
+  const values=[home,down,rate,years,annualTax,annualIns,hoa];
+  if(values.some(v=>!Number.isFinite(v)||v<0)||home<=0||down>home||rate>30||!years){
+    $("error").textContent="Please enter valid amounts. Down payment cannot exceed the home price.";
+    return;
+  }
+  $("error").textContent="";
+  const loan=home-down, months=years*12, monthlyRate=rate/1200;
+  const pi=monthlyRate===0?loan/months:loan*monthlyRate/(1-Math.pow(1+monthlyRate,-months));
+  const tax=annualTax/12, ins=annualIns/12, total=pi+tax+ins+hoa;
+  $("payment").textContent=currency(total);
+  $("piVal").textContent=currency(pi); $("taxVal").textContent=currency(tax);
+  $("insVal").textContent=currency(ins); $("hoaVal").textContent=currency(hoa);
+  const parts=[pi,tax,ins,hoa], colors=["#91bddb","#43c995","#aa86f5","#416fe0"];
+  let cursor=0;
+  const gap=1.2;
+  const stops=[];
+  const activeCount=parts.filter(x=>x>0).length;
+  parts.forEach((v,i)=>{
+    const slice=total?Math.max(0,(100-gap*activeCount)*v/total):0;
+    if(v>0){
+      const start=cursor;
+      const end=start+slice;
+      stops.push(`${colors[i]} ${start}% ${end}%`);
+      cursor=end;
+      if(parts.slice(i+1).some(x=>x>0)){
+        stops.push(`#101010 ${cursor}% ${cursor+gap}%`);
+        cursor+=gap;
+      }
+    }
+  });
+  // Add the final dark separator across the 100%/0% boundary as well.
+  if(activeCount>1) stops.push(`#101010 ${100-gap/2}% 100%`);
+  $("donut").style.background=`conic-gradient(${stops.join(",")})`;
+  $("donut").setAttribute("aria-label",`Payment breakdown: principal and interest ${currency(pi)}, taxes ${currency(tax)}, insurance ${currency(ins)}, HOA ${currency(hoa)}.`);
+}
+$("calcForm").addEventListener("submit",calculate);
+const moneyFields=["homePrice","downPayment","propertyTaxes","insurance"];
+function formatMoneyField(el){
+  const raw=el.value.replace(/[$,\\s]/g,"");
+  if(raw!=="" && Number.isFinite(Number(raw))) el.value=Number(raw).toLocaleString("en-US");
+}
+moneyFields.forEach(id=>{
+  const el=$(id);
+  formatMoneyField(el);
+  el.addEventListener("focus",()=>{el.value=el.value.replace(/,/g,"");});
+  el.addEventListener("blur",()=>{formatMoneyField(el);if($("error").textContent==="")calculate();});
+});
+document.querySelectorAll("input").forEach(el=>el.addEventListener("change",()=>{if($("error").textContent==="")calculate();}));
+calculate();
+</script>
+</body>
+</html>
