@@ -203,7 +203,7 @@ All rights reserved.<br><br><img class="wmg-logo" src="assets/wmg-mortgage-logo.
       solutions: ['Explore MonePro’s options for buying, refinancing, investing, or using home equity.', [['Explore loan options', '#solutions']]],
       limits: ['Look up the 2027 California conforming limits by county.', [['Check county limits', '2027-conforming-limits.html']]],
       reviews: ['You can read client experiences on the MonePro reviews page.', [['Read client reviews', 'reviews.html']]],
-      apply: ['Use the application portal to apply or sign in.', [
+      apply: ['Open the application portal to start a mortgage application or sign in to continue one. Enter personal and financial information in the application portal.', [
         ['Apply / Client Login', 'https://rickplutchak.zipforhome.com/']
       ]],
       contact: ['Rick can help with rates, eligibility, or questions specific to your situation.', [
@@ -212,10 +212,10 @@ All rights reserved.<br><br><img class="wmg-logo" src="assets/wmg-mortgage-logo.
     };
 
     const matchingTopics = [
-      [/\b(apply|application|login|log in|sign in)\b/i, 'apply'],
+      [/\b(apply|application|login|log in|sign in|where do i start|how do i start)\b/i, 'apply'],
       [/\b(contact|call|email|phone|talk|rick|rates?|quote|qualify|eligib\w*)\b/i, 'contact'],
       [/\b(calculator|payment|monthly|estimate|piti)\b/i, 'calculator'],
-      [/\b(limits?|count(?:y|ies)|conforming|2027)\b/i, 'limits'],
+      [/\b(lim(?:i)?ts?|count(?:y|ies)|conforming|2027)\b/i, 'limits'],
       [/\b(reviews?|testimonials?)\b/i, 'reviews'],
       [/\b(options?|programs?|solutions?|buy|purchase)\b/i, 'solutions']
     ];
@@ -247,7 +247,62 @@ All rights reserved.<br><br><img class="wmg-logo" src="assets/wmg-mortgage-logo.
       }
     }
 
+    let countyTable;
+    let answerId = 0;
+    let awaitingCounty = false;
+
+    function lookupText(value) {
+      return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    async function getCountyTable() {
+      const response = await fetch('2027-conforming-limits.html');
+      if (!response.ok) throw new Error('County table unavailable.');
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const counties = [...page.querySelectorAll('table tbody tr')].map(row => {
+        const [name, ...limits] = [...row.cells].map(cell => cell.textContent.trim());
+        return {name, limits};
+      });
+      if (!page.title.includes('2027') || counties.length !== 58 || counties.some(
+        ({name, limits}) => !/ County$/.test(name) || limits.length !== 4 ||
+          limits.some(limit => !/^\$\d{1,3}(,\d{3})+$/.test(limit))
+      )) {
+        throw new Error('County table has an unexpected format.');
+      }
+      return counties;
+    }
+
+    async function countyAnswer(text) {
+      const years = text.match(/\b20\d{2}\b/g) || [];
+      if (years.some(year => year !== '2027')) {
+        return ['This lookup covers 2027 California limits. FHFA publishes the tables for other years.', [
+          ['Find FHFA loan limits by year', 'https://www.fhfa.gov/data/conforming-loan-limit']
+        ]];
+      }
+      try {
+        countyTable ??= getCountyTable();
+        const query = ' ' + lookupText(text) + ' ';
+        const matching = (await countyTable).filter(({name}) => {
+          const county = lookupText(name).replace(/ county$/, '');
+          return query.includes(' ' + county + ' ');
+        });
+        if (matching.length === 1) {
+          const {name, limits} = matching[0];
+          const details = limits.map((limit, i) => (i + 1) + (i ? ' units: ' : ' unit: ') + limit).join(' · ');
+          return ['2027 conforming loan limits for ' + name + ', California. ' + details + '.', topics.limits[1]];
+        }
+        const next = matching.length > 1 ? 'Enter one California county at a time.' :
+          'Enter a California county name, such as Ventura County.';
+        return [next + ' You can also open the full county table.', topics.limits[1]];
+      } catch {
+        countyTable = undefined;
+        return ['I couldn’t load the county figures. You can open the 2027 limits table directly.', topics.limits[1]];
+      }
+    }
+
     function answerQuestion(text) {
+      const isCountyFollowUp = awaitingCounty;
+      awaitingCounty = false;
       const direct = matchingTopics.slice(0, 2).find(([pattern]) => pattern.test(text));
       if (direct) return topics[direct[1]];
       const faq = faqTopics.find(([pattern]) => pattern.test(text));
@@ -256,7 +311,11 @@ All rights reserved.<br><br><img class="wmg-logo" src="assets/wmg-mortgage-logo.
       );
       if (entry) return [entry.querySelector('p').textContent, [['See the mortgage FAQ', '#faqs']]];
       const topic = matchingTopics.slice(2).find(([pattern]) => pattern.test(text));
-      if (topic) return topics[topic[1]];
+      if (topic && topic[1] !== 'limits') return topics[topic[1]];
+      if (topic || isCountyFollowUp) {
+        awaitingCounty = true;
+        return countyAnswer(text);
+      }
       return ['I couldn’t find a matching answer on the site. Try the FAQ or ask Rick directly.', [
         ['See the mortgage FAQ', '#faqs'], ['Contact Rick', '#contact']
       ]];
@@ -265,17 +324,27 @@ All rights reserved.<br><br><img class="wmg-logo" src="assets/wmg-mortgage-logo.
     launch.addEventListener('click', () => dialog.showModal());
     document.getElementById('mp-help-close').addEventListener('click', () => dialog.close());
     dialog.querySelectorAll('[data-mp-topic]').forEach(button => {
-      button.addEventListener('click', () => respond(topics[button.dataset.mpTopic]));
+      button.addEventListener('click', () => {
+        answerId++;
+        awaitingCounty = button.dataset.mpTopic === 'limits';
+        respond(awaitingCounty ?
+          ['Enter a California county name, such as Ventura County.', topics.limits[1]] :
+          topics[button.dataset.mpTopic]);
+      });
     });
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
       const text = question.value.trim();
       if (!text) {
         question.focus();
         return;
       }
-      respond(answerQuestion(text));
       form.reset();
+      const requested = ++answerId;
+      const result = answerQuestion(text);
+      if (result instanceof Promise) respond(['Looking up the county limits…', []]);
+      const reply = await result;
+      if (requested === answerId) respond(reply);
     });
     launch.hidden = false;
   })();
