@@ -105,6 +105,24 @@
   .mp-help .mp-help-privacy { margin: 8px 0 0; color: #d0c8bb; font-size: 12px; }
   .mp-help :focus-visible, .mp-help-launch:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 </style>
+<style>
+  .jumbo-guide {
+    margin-top: clamp(2rem, 5vw, 4.25rem);
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    border: 1px solid #4a3e2a;
+    border-radius: 20px;
+    background: #151515;
+    color: #f5f4f1;
+    scroll-margin-top: 1.5rem;
+  }
+  .jumbo-guide h3 { margin: 0 0 1rem; color: #f3dfb6; font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1.2; }
+  .jumbo-guide p { max-width: 65ch; }
+  .jumbo-guide table { width: 100%; max-width: 42rem; border-collapse: collapse; margin: 1.25rem 0; font-variant-numeric: tabular-nums; }
+  .jumbo-guide th, .jumbo-guide td { padding: .65rem .45rem; text-align: left; border-bottom: 1px solid #4a3e2a; }
+  .jumbo-guide th:last-child, .jumbo-guide td:last-child { text-align: right; }
+  .jumbo-guide a { color: #e5c580; text-decoration: underline; text-underline-offset: .2em; }
+  .jumbo-guide .jumbo-guide-links { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin-bottom: 0; }
+</style>
 </head>
 <body>
 <header class="site-header"><a class="brand brand-image" href="#home" aria-label="Monepro home"><img src="assets/monepro-signature-logo.png" alt="Rick Plutchak — Monepro.com"></a>
@@ -138,11 +156,25 @@ The goal is to make the conversation easier: understand what matters to you, rev
 <div class="solution-grid">
 <article class="solution-card feature-card"><div class="card-photo photo-purchase"></div><div class="card-body"><span class="card-number">01</span><h3>Home purchase</h3><p>Explore financing options for your next home, from first conversations to closing day.</p><a href="#contact">Explore purchase options <b>↗</b></a></div></article>
 <article class="solution-card"><div class="card-photo photo-refi"></div><div class="card-body"><span class="card-number">02</span><h3>Refinance</h3><p>Review whether a new loan structure may better fit your current goals.</p><a href="#contact">Explore refinancing <b>↗</b></a></div></article>
-<article class="solution-card"><div class="card-photo photo-jumbo"></div><div class="card-body"><span class="card-number">03</span><h3>Jumbo loans</h3><p>Financing considerations for higher-value homes and larger loan amounts.</p><a href="#contact">Explore jumbo loans <b>↗</b></a></div></article>
+<article class="solution-card"><div class="card-photo photo-jumbo"></div><div class="card-body"><span class="card-number">03</span><h3>Jumbo loans</h3><p>Financing considerations for higher-value homes and larger loan amounts.</p><a href="#jumbo-loans">Explore jumbo loans <b>↗</b></a></div></article>
 <article class="solution-card"><div class="card-photo photo-invest"></div><div class="card-body"><span class="card-number">04</span><h3>Investment property</h3><p>Explore financing for residential real estate investment opportunities.</p><a href="#contact">Explore investor options <b>↗</b></a></div></article>
 <article class="solution-card"><div class="card-photo photo-fha"></div><div class="card-body"><span class="card-number">05</span><h3>FHA &amp; VA loans</h3><p>Learn about government-backed loan programs and their eligibility requirements.</p><a href="#contact">Compare program options <b>↗</b></a></div></article>
 <article class="solution-card"><div class="card-photo photo-heloc"></div><div class="card-body"><span class="card-number">06</span><h3>Home equity lines</h3><p>Understand how a HELOC works and whether accessing home equity fits your plans.</p><a href="#contact">Explore HELOCs <b>↗</b></a></div></article>
-</div></section>
+</div>
+<section class="jumbo-guide" id="jumbo-loans" aria-labelledby="jumbo-loans-title">
+  <h3 id="jumbo-loans-title">California jumbo and high-balance conforming loans</h3>
+  <p>MonePro specializes in jumbo mortgages for California home purchases and refinances. If you’re buying or refinancing in Ventura or Los Angeles County, the amount you plan to borrow and the property location help determine which options to compare.</p>
+  <p>For a one-unit property, the 2027 national conforming baseline is <strong>$855,400</strong>. A loan above that baseline can be high-balance conforming up to the applicable county limit. A loan amount above the county limit is considered jumbo.</p>
+  <table aria-label="2027 one-unit conforming loan limits">
+    <thead><tr><th scope="col">County</th><th scope="col">2027 one-unit limit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ventura County</th><td>$1,043,050</td></tr>
+      <tr><th scope="row">Los Angeles County</th><td>$1,283,100</td></tr>
+    </tbody>
+  </table>
+  <p class="jumbo-guide-links"><a href="2027-conforming-limits.html#ventura-county">See the 2027 county limits</a><a href="#contact">Talk with Rick about jumbo loans</a></p>
+</section>
+</section>
 <section class="quote-band"><p>“The right mortgage conversation<br>begins with <em>your goals.</em>”</p><span>MONEPRO / CALIFORNIA</span></section>
 <section id="faqs" class="faqs section-pad"><div class="faq-intro"><p class="eyebrow">06 / A LITTLE MORE CLARITY</p><h2>Questions worth<br><em>asking.</em></h2><p>Every borrower's situation is different. These answers offer a general starting point—not a loan approval or a commitment to lend.</p><div class="faq-art"><div class="faq-art-icon">?</div><span>KNOWLEDGE IS A GOOD<br>PLACE TO BEGIN.</span></div></div><div class="faq-list">
 <details><summary>How much do I need for a down payment?<span>+</span></summary><p>It depends on the loan program, property, occupancy, and your overall qualifications. Some programs may allow lower down payments, while others require more. We'll help you understand the options that may apply.</p></details>
