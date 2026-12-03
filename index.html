@@ -8,6 +8,99 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+<style>
+  .mp-help-launch, .mp-help button, .mp-help input {
+    font: inherit;
+  }
+  .mp-help-launch {
+    position: fixed;
+    z-index: 20;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    min-height: 48px;
+    border: 1px solid #e5c580;
+    border-radius: 999px;
+    padding: 10px 20px;
+    background: #e5c580;
+    color: #101010;
+    font-weight: 700;
+    box-shadow: 0 6px 24px #0008;
+    cursor: pointer;
+  }
+  .mp-help {
+    position: fixed;
+    inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
+    width: min(420px, calc(100% - 32px));
+    max-width: none;
+    max-height: min(680px, calc(100dvh - 32px));
+    margin: 0;
+    padding: 0;
+    border: 1px solid #886d40;
+    border-radius: 20px;
+    background: #151515;
+    color: #faf4e9;
+    box-shadow: 0 18px 54px #000a;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .mp-help::backdrop { background: #0008; }
+  .mp-help .mp-help-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #191610;
+    border-bottom: 1px solid #574631;
+    padding: 12px 16px;
+  }
+  .mp-help .mp-help-heading h2 {
+    margin: 0;
+    color: #f6e6c5;
+    font: 700 19px/1.3 'Manrope', system-ui, sans-serif;
+    letter-spacing: normal;
+  }
+  .mp-help .mp-help-body { padding: 14px 16px 16px; }
+  .mp-help p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; }
+  .mp-help .mp-help-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .mp-help button {
+    min-height: 44px;
+    border: 1px solid #9a804f;
+    border-radius: 999px;
+    background: #272118;
+    color: #f8e7c2;
+    padding: 7px 12px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .mp-help button:hover, .mp-help-launch:hover { background: #f1d79f; color: #101010; }
+  .mp-help .mp-help-close { padding: 0; min-width: 44px; font-size: 23px; }
+  .mp-help .mp-help-answer {
+    min-height: 72px;
+    padding: 12px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: #242424;
+    overflow-wrap: anywhere;
+  }
+  .mp-help .mp-help-answer > :last-child { margin-bottom: 0; }
+  .mp-help a { display: inline-block; color: #f0d092; text-decoration: underline; font-size: 14px; }
+  .mp-help .mp-help-answer a + a { margin-left: 12px; }
+  .mp-help label { display: block; margin-bottom: 6px; font-size: 14px; }
+  .mp-help .mp-help-input-row { display: flex; gap: 8px; }
+  .mp-help input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: 1px solid #888;
+    border-radius: 9px;
+    background: #101010;
+    color: #fff;
+    padding: 9px;
+    font-size: 16px;
+  }
+  .mp-help .mp-help-privacy { margin: 8px 0 0; color: #d0c8bb; font-size: 12px; }
+  .mp-help :focus-visible, .mp-help-launch:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+</style>
 </head>
 <body>
 <header class="site-header"><a class="brand brand-image" href="#home" aria-label="Monepro home"><img src="assets/monepro-signature-logo.png" alt="Rick Plutchak — Monepro.com"></a>
@@ -68,4 +161,123 @@ All rights reserved.<br><br><img class="wmg-logo" src="assets/wmg-mortgage-logo.
   </div>
 </div></footer>
 <script src="script.js"></script>
+<button class="mp-help-launch" id="mp-help-launch" type="button" aria-haspopup="dialog" hidden>Mortgage Help</button>
+<dialog class="mp-help" id="mp-help" aria-labelledby="mp-help-title">
+  <div class="mp-help-heading">
+    <h2 id="mp-help-title">MonePro Mortgage Help</h2>
+    <button class="mp-help-close" id="mp-help-close" type="button" aria-label="Close mortgage help" autofocus>×</button>
+  </div>
+  <div class="mp-help-body">
+    <p>Pick a topic or ask a general mortgage question.</p>
+    <div class="mp-help-topics">
+      <button type="button" data-mp-topic="calculator">Estimate a payment</button>
+      <button type="button" data-mp-topic="solutions">Explore loan options</button>
+      <button type="button" data-mp-topic="limits">Check county limits</button>
+      <button type="button" data-mp-topic="contact">Contact Rick</button>
+    </div>
+    <div class="mp-help-answer" id="mp-help-answer" aria-live="polite" aria-atomic="true">
+      <p>I can help you find an answer from the MonePro website.</p>
+    </div>
+    <form id="mp-help-form">
+      <label for="mp-help-question">Your question</label>
+      <div class="mp-help-input-row">
+        <input id="mp-help-question" type="text" placeholder="How much do I need down?" maxlength="180" autocomplete="off" required aria-describedby="mp-help-privacy">
+        <button type="submit">Ask</button>
+      </div>
+      <p class="mp-help-privacy" id="mp-help-privacy">Keep questions general. Please leave out personal or financial details.</p>
+    </form>
+  </div>
+</dialog>
+<script>
+  (() => {
+    const dialog = document.getElementById('mp-help');
+    const launch = document.getElementById('mp-help-launch');
+    const answer = document.getElementById('mp-help-answer');
+    const form = document.getElementById('mp-help-form');
+    const question = document.getElementById('mp-help-question');
+
+    if (typeof dialog.showModal !== 'function') return;
+
+    const topics = {
+      calculator: ['Use the Mortgage Calculator to estimate a monthly payment.', [['Open the calculator', 'mortgage-calculator.html']]],
+      solutions: ['Explore MonePro’s options for buying, refinancing, investing, or using home equity.', [['Explore loan options', '#solutions']]],
+      limits: ['Look up the 2027 California conforming limits by county.', [['Check county limits', '2027-conforming-limits.html']]],
+      reviews: ['You can read client experiences on the MonePro reviews page.', [['Read client reviews', 'reviews.html']]],
+      apply: ['Use the application portal to apply or sign in.', [
+        ['Apply / Client Login', 'https://rickplutchak.zipforhome.com/']
+      ]],
+      contact: ['Rick can help with rates, eligibility, or questions specific to your situation.', [
+        ['Contact Rick', '#contact'], ['Call (805) 501-0104', 'tel:+18055010104']
+      ]]
+    };
+
+    const matchingTopics = [
+      [/\b(apply|application|login|log in|sign in)\b/i, 'apply'],
+      [/\b(contact|call|email|phone|talk|rick|rates?|quote|qualify|eligib\w*)\b/i, 'contact'],
+      [/\b(calculator|payment|monthly|estimate|piti)\b/i, 'calculator'],
+      [/\b(limits?|count(?:y|ies)|conforming|2027)\b/i, 'limits'],
+      [/\b(reviews?|testimonials?)\b/i, 'reviews'],
+      [/\b(options?|programs?|solutions?|buy|purchase)\b/i, 'solutions']
+    ];
+
+    const faqTopics = [
+      [/\b(down payments?|need down|put down|money down)\b/i, 'down payment'],
+      [/\bpre[ -]?approv\w*\b/i, 'pre-approval'],
+      [/\b(credit|fico)\b/i, 'credit score'],
+      [/\brefinanc\w*\b/i, 'refinancing'],
+      [/\bjumbo\b/i, 'jumbo'],
+      [/\b(investment|rental)\b/i, 'investment property'],
+      [/\b(fha|va|veterans?)\b/i, 'FHA & VA'],
+      [/\b(heloc|home equity)\b/i, 'HELOC']
+    ];
+    const faqEntries = [...document.querySelectorAll('#faqs details')];
+
+    function respond([message, links]) {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = message;
+      answer.replaceChildren(paragraph);
+      for (const [label, href] of links) {
+        const link = document.createElement('a');
+        link.textContent = label;
+        link.href = href;
+        if (href.startsWith('#')) {
+          link.addEventListener('click', () => dialog.close());
+        }
+        answer.append(link);
+      }
+    }
+
+    function answerQuestion(text) {
+      const direct = matchingTopics.slice(0, 2).find(([pattern]) => pattern.test(text));
+      if (direct) return topics[direct[1]];
+      const faq = faqTopics.find(([pattern]) => pattern.test(text));
+      const entry = faq && faqEntries.find(item =>
+        item.querySelector('summary').textContent.toLowerCase().includes(faq[1].toLowerCase())
+      );
+      if (entry) return [entry.querySelector('p').textContent, [['See the mortgage FAQ', '#faqs']]];
+      const topic = matchingTopics.slice(2).find(([pattern]) => pattern.test(text));
+      if (topic) return topics[topic[1]];
+      return ['I couldn’t find a matching answer on the site. Try the FAQ or ask Rick directly.', [
+        ['See the mortgage FAQ', '#faqs'], ['Contact Rick', '#contact']
+      ]];
+    }
+
+    launch.addEventListener('click', () => dialog.showModal());
+    document.getElementById('mp-help-close').addEventListener('click', () => dialog.close());
+    dialog.querySelectorAll('[data-mp-topic]').forEach(button => {
+      button.addEventListener('click', () => respond(topics[button.dataset.mpTopic]));
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const text = question.value.trim();
+      if (!text) {
+        question.focus();
+        return;
+      }
+      respond(answerQuestion(text));
+      form.reset();
+    });
+    launch.hidden = false;
+  })();
+</script>
 </body></html>
