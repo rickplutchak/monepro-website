@@ -17,12 +17,13 @@
     z-index: 20;
     right: max(16px, env(safe-area-inset-right));
     bottom: max(16px, env(safe-area-inset-bottom));
-    min-height: 48px;
-    border: 1px solid #e5c580;
-    border-radius: 999px;
-    padding: 10px 20px;
-    background: #e5c580;
-    color: #101010;
+    width: 86px;
+    height: 86px;
+    border: 1px solid #bce4ff;
+    border-radius: 50%;
+    padding: 0;
+    background: #bce4ff;
+    color: #102435;
     font-weight: 700;
     box-shadow: 0 6px 24px #0008;
     cursor: pointer;
@@ -72,7 +73,8 @@
     font-size: 14px;
     cursor: pointer;
   }
-  .mp-help button:hover, .mp-help-launch:hover { background: #f1d79f; color: #101010; }
+  .mp-help button:hover { background: #f1d79f; color: #101010; }
+  .mp-help-launch:hover { background: #d7efff; }
   .mp-help .mp-help-close { padding: 0; min-width: 44px; font-size: 23px; }
   .mp-help .mp-help-answer {
     min-height: 72px;
@@ -161,7 +163,7 @@ All rights reserved.<br><br><img class="wmg-logo" src="assets/wmg-mortgage-logo.
   </div>
 </div></footer>
 <script src="script.js"></script>
-<button class="mp-help-launch" id="mp-help-launch" type="button" aria-haspopup="dialog" hidden>Mortgage Help</button>
+<button class="mp-help-launch" id="mp-help-launch" type="button" aria-haspopup="dialog" hidden>Assistant</button>
 <dialog class="mp-help" id="mp-help" aria-labelledby="mp-help-title">
   <div class="mp-help-heading">
     <h2 id="mp-help-title">MonePro Mortgage Help</h2>
